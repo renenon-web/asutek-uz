@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ASUTEK — Официальный партнер HGMA Wulf GmbH | Новое и подержанное оборудование из Германии</title>
+  <meta name="description" content="ASUTEK — официальный партнер HGMA Wulf GmbH (Дюссельдорф, Германия). Импорт, экспорт и логистика промышленного оборудования, станков ЧПУ, экскаваторов, термопластавтоматов и прессов.">
+  <link rel="canonical" href="https://asutek.uz/">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="icon" href="assets/images/logo.png" type="image/png">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Верхняя панель контактов (Header Top)
+       ========================================================================== -->
+  <header class="header-top">
+    <div class="container">
+      <div class="top-contacts">
+        <div class="contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+          <span>Дюссельдорф: <strong>Brassertweg 72, 40591 Düsseldorf</strong></span>
+        </div>
+        <div class="contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+          <span>Германия: <strong>+49-211-6 90 23 12</strong></span>
+        </div>
+        <div class="contact-item">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+          <span>E-mail: <strong>office@hgma-wulf.de</strong></span>
+        </div>
+      </div>
+      <div class="top-actions">
+        <span class="badge-partner">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+          ASUTEK • Партнер HGMA Wulf
+        </span>
+        <button class="btn btn-outline-gold btn-sm" onclick="openModal('modal-callback')">
+          Заказать звонок
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       Фирменная шапка сайта (Header Main)
+       ========================================================================== -->
+  <div class="header-main">
+    <div class="container">
+      <a href="index.html" class="site-logo">
+        <img src="assets/images/logo.png" alt="ASUTEK — Партнер HGMA Wulf Logo" />
+      </a>
+      <div style="display: flex; align-items: center; gap: 20px;">
+        <div style="text-align: right; display: none; @media(min-width: 768px){display: block;}">
+          <div style="font-size: 12px; color: #6b7280; text-transform: uppercase; font-weight: 700;">Прямая линия ASUTEK:</div>
+          <div style="font-family: var(--font-heading); font-size: 21px; font-weight: 700; color: var(--dark-primary);">+7 (800) 555-38-42</div>
+        </div>
+        <button class="btn btn-hgma" onclick="openModal('modal-inquiry')">
+          <span>Подобрать оборудование</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Панель навигации меню (как на hgma-wulf.de)
+       ========================================================================== -->
+  <nav class="nav-bar">
+    <div class="container">
+      <button class="mobile-toggle" aria-label="Меню">☰</button>
+      <ul class="nav-menu">
+        <li class="nav-item active"><a href="index.html" class="nav-link">Главная</a></li>
+        <li class="nav-item"><a href="catalog.html" class="nav-link">Наши товары</a></li>
+        <li class="nav-item"><a href="customers.html" class="nav-link">Заказчики</a></li>
+        <li class="nav-item"><a href="exhibitions.html" class="nav-link">Выставки</a></li>
+        <li class="nav-item"><a href="about.html" class="nav-link">О нас</a></li>
+        <li class="nav-item"><a href="contacts.html" class="nav-link">Контакты</a></li>
+      </ul>
+      <div class="nav-search-bar">
+        <div class="search-input-wrap">
+          <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" class="catalog-search-input" placeholder="Поиск (ExE 119, ТПА...)" />
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ==========================================================================
+       Главный баннер Hero (Новое и подержанное оборудование)
+       ========================================================================== -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-subtitle-badge">
+          <span>●</span> ASUTEK & HGMA Wulf GmbH — Import Export Logistik
+        </div>
+        <h1 class="hero-title">
+          Новое и подержанное <span>оборудование, машины и механизмы</span>
+        </h1>
+        <p class="hero-description">
+          Официальный сайт партнерского представительства <strong>ASUTEK</strong> и немецкой компании <strong>HGMA Wulf GmbH</strong> (Дюссельдорф). Прямые поставки станков с ЧПУ, экструдеров, термопластавтоматов, строительной техники и прессов напрямую из Европы.
+        </p>
+        <div class="hero-actions">
+          <a href="catalog.html" class="btn btn-gold">
+            Наши товары!
+          </a>
+          <button class="btn btn-hgma" onclick="openModal('modal-callback')">
+            <span>Заказать звонок</span>
+          </button>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-card">
+            <span class="stat-number">2 400+</span>
+            <span class="stat-label">Заказчиков и поставок</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">6+</span>
+            <span class="stat-label">Международных выставок</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">280+</span>
+            <span class="stat-label">Позиций оборудования в каталоге</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-number">HRB 44590</span>
+            <span class="stat-label">Amtsgericht Düsseldorf</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Блок визовой поддержки (Оригинальный текст с hgma-wulf.de)
+       ========================================================================== -->
+  <div class="container">
+    <div class="visa-banner">
+      <div class="visa-info">
+        <div class="visa-icon-circle">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line></svg>
+        </div>
+        <div class="visa-text">
+          <h3>Визовая поддержка для инспекции оборудования</h3>
+          <p>
+            <strong>Клиентам, забронировавшим оборудование и технику из нашего списка</strong>, мы высылаем официальное приглашение, с которым вы можете в кратчайшие сроки оформить <strong>визу в посольстве или ближайшем к вам консульстве Германии</strong> для инспекции на складе в Дюссельдорфе.
+          </p>
+        </div>
+      </div>
+      <button class="btn btn-outline-gold" onclick="openModal('modal-inquiry')">
+        Получить приглашение
+      </button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Каталог: Популярные товары (Витрина с артикулами HGMA Wulf)
+       ========================================================================== -->
+  <section class="section" id="catalog-section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Склад в Дюссельдорфе</span>
+        <h2 class="section-title">Популярные товары</h2>
+        <p class="section-desc">
+          Оригинальный каталог проверенного промышленного оборудования из Германии с официальными артикулами HGMA Wulf.
+        </p>
+      </div>
+
+      <!-- Фильтры по категориям -->
+      <div class="catalog-controls">
+        <div class="category-pills">
+          <button class="pill-btn active" data-category="all">Все товары (280)</button>
+          <button class="pill-btn" data-category="construction">Строительная техника (84)</button>
+          <button class="pill-btn" data-category="metal">Металлообработка и ЧПУ (71)</button>
+          <button class="pill-btn" data-category="recycling">Прессы и рециклинг (54)</button>
+          <button class="pill-btn" data-category="extruders">Экструдеры и линии (32)</button>
+          <button class="pill-btn" data-category="plastics">Термопластавтоматы (18)</button>
+          <button class="pill-btn" data-category="food">Пищевое и упаковочное (11)</button>
+          <button class="pill-btn" data-category="wood">Деревообработка (9)</button>
+          <button class="pill-btn" data-category="energy">Энергетика (1)</button>
+        </div>
+      </div>
+
+      <!-- Сетка карточек товаров (Рендерится через js/main.js) -->
+      <div class="products-grid" id="products-container" data-home-preview="true">
+        <!-- Rendered dynamically -->
+      </div>
+
+      <div style="text-align: center; margin-top: 45px;">
+        <a href="catalog.html" class="btn btn-hgma" style="min-width: 280px;">
+          <span>Смотреть все 280 товаров</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       О нас и Дюссельдорф (Оригинальный блок HGMA Wulf GmbH)
+       ========================================================================== -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="about-grid">
+        <div>
+          <span class="section-tag">О партнерстве ASUTEK & HGMA Wulf</span>
+          <h2 class="section-title">HGMA Wulf GmbH — Import Export Logistik</h2>
+          <p style="font-size: 16px; color: #4b5563; line-height: 1.8; margin-bottom: 20px;">
+            Наша фирма расположена в городе <strong>Дюссельдорфе</strong> — столице земли Северный Рейн-Вестфалия, Федеративной Республики Германии.
+          </p>
+          <p style="font-size: 16px; color: #4b5563; line-height: 1.8; margin-bottom: 25px;">
+            Находясь в самом центре Европы и обладая практически совершенной инфраструктурой, этот регион привлекателен для всех предпринимателей, которые хотят сотрудничать с объединённой Европой и со всем Западным миром. <strong>Компания ASUTEK и HGMA Wulf GmbH готовы помочь Вам в этом!</strong>
+          </p>
+
+          <div class="about-features">
+            <div class="feature-box">
+              <h4>Прямой контракт</h4>
+              <p>Официальные поставки от немецкого оператора, сертификация CE, полный пакет таможенных документов.</p>
+            </div>
+            <div class="feature-box">
+              <h4>Инспекция в Германии</h4>
+              <p>Визовое приглашение для технической проверки станка на немецкой складской площадке.</p>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <div class="requisites-card">
+            <div class="req-header">
+              <h3>Официальные реквизиты</h3>
+              <span class="badge-partner">Германия</span>
+            </div>
+            <dl class="req-list">
+              <div class="req-item">
+                <dt>Адрес:</dt>
+                <dd>HGMA Wulf GmbH, Brassertweg 72, 40591 Düsseldorf</dd>
+              </div>
+              <div class="req-item">
+                <dt>Телефон:</dt>
+                <dd>+49-211-6 90 23 12</dd>
+              </div>
+              <div class="req-item">
+                <dt>Факс:</dt>
+                <dd>+49-211-6 39 73 28</dd>
+              </div>
+              <div class="req-item">
+                <dt>E-mail:</dt>
+                <dd>office@hgma-wulf.de</dd>
+              </div>
+              <div class="req-item">
+                <dt>Директор:</dt>
+                <dd>Eduard Wulf</dd>
+              </div>
+              <div class="req-item">
+                <dt>Торговый реестр:</dt>
+                <dd>Amtsgericht Düsseldorf HRB 44590</dd>
+              </div>
+              <div class="req-item">
+                <dt>Номер в налоговой:</dt>
+                <dd>DE 224572053</dd>
+              </div>
+              <div class="req-item">
+                <dt>Партнер:</dt>
+                <dd>ASUTEK (Официальное представительство)</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Партнеры (Европейские партнеры с hgma-wulf.de)
+       ========================================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Международная кооперация</span>
+        <h2 class="section-title">Партнеры</h2>
+        <p class="section-desc">
+          Надежные европейские технологические партнеры и производители оборудования в Германии и Австрии.
+        </p>
+      </div>
+
+      <div class="partners-grid">
+        <div class="partner-item">
+          <h4>Plast Consult</h4>
+          <p><strong>http://www.plast-consult.com/</strong></p>
+          <p style="margin-top: 6px;">Your engineering partner for plastic processing industry (coating, calendering, finishing) and relocation of complete production lines.</p>
+        </div>
+        <div class="partner-item">
+          <h4>Eric Schomberg</h4>
+          <p><strong>http://www.eric-schomberg.de/</strong></p>
+          <p style="margin-top: 6px;">Herzlich willkommen bei Eric Schomberg, Zerkleinerungs & Separiertechnik.</p>
+        </div>
+        <div class="partner-item">
+          <h4>Loeser</h4>
+          <p><strong>http://www.loeser.de/</strong></p>
+          <p style="margin-top: 6px;">Mit unserem modularen Baukastenprinzip bieten wir Ihnen exakt die Maschinen-oder Anlagen-Konfiguration die Ihrer Anwendung entspricht.</p>
+        </div>
+        <div class="partner-item">
+          <h4>Görgens</h4>
+          <p><strong>http://www.mahltechnik-goergens.de/</strong></p>
+          <p style="margin-top: 6px;">FIELD OF APPLICATIONS TURBOROTOR-SYSTEM. Тонкий помол и измельчение.</p>
+        </div>
+        <div class="partner-item">
+          <h4>Ochel</h4>
+          <p><strong>http://sonderwerkzeug24.de/</strong></p>
+          <p style="margin-top: 6px;">Drei Firmen, eine Adresse, ein Ansprechpartner. Специальный инструмент.</p>
+        </div>
+        <div class="partner-item">
+          <h4>Helcotec</h4>
+          <p><strong>http://www.helcotec.com/</strong></p>
+          <p style="margin-top: 6px;">Industrie, Handwerk & den Dienstleistungssektor.</p>
+        </div>
+        <div class="partner-item">
+          <h4>NUGA AG</h4>
+          <p><strong>NUGA AG Kunststoffschneidemühlen</strong></p>
+          <p style="margin-top: 6px;">Высокоточные промышленные дробилки и ножи для переработки полимеров.</p>
+        </div>
+        <div class="partner-item">
+          <h4>CentriCut</h4>
+          <p><strong>Промышленные режущие системы</strong></p>
+          <p style="margin-top: 6px;">Технологии прецизионной резки и комплектующие европейского стандарта.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Дилеры и региональная сеть (С оригинального сайта hgma-wulf.de)
+       ========================================================================== -->
+  <section class="section section-light">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Региональное присутствие</span>
+        <h2 class="section-title">Дилеры и представители</h2>
+        <p class="section-desc">
+          Региональная сеть ASUTEK и авторизованные дилерские центры в странах СНГ и Восточной Европы.
+        </p>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 25px;">
+        <div style="background: #ffffff; border: 1px solid var(--border-light); padding: 25px; border-radius: 6px; border-top: 3px solid var(--accent);">
+          <h4 style="font-family: var(--font-heading); font-size: 20px; color: var(--dark-primary); margin-bottom: 8px;">
+            ООО "ТехПром Альянс"
+          </h4>
+          <p style="font-size: 14.5px; color: #4b5563; margin-bottom: 12px;">
+            <strong>Контактное лицо:</strong> Агапитов Андрей Юрьевич
+          </p>
+          <p style="font-size: 14px; color: #4b5563; line-height: 1.6;">
+            Тел. моб.: <strong>+7 912 605 14 12</strong><br>
+            Факс: <strong>8 (343) 384 45 00</strong>
+          </p>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid var(--border-light); padding: 25px; border-radius: 6px; border-top: 3px solid var(--accent);">
+          <h4 style="font-family: var(--font-heading); font-size: 20px; color: var(--dark-primary); margin-bottom: 8px;">
+            Представительство в Уральском регионе
+          </h4>
+          <p style="font-size: 14.5px; color: #4b5563; margin-bottom: 12px;">
+            <strong>Контактное лицо:</strong> Губарев Леонид Антонович
+          </p>
+          <p style="font-size: 14px; color: #4b5563; line-height: 1.6;">
+            Тел. моб.: <strong>+7 912 839 67 63</strong><br>
+            Тел./факс: <strong>+7 3522 25 77 76</strong>
+          </p>
+        </div>
+
+        <div style="background: #ffffff; border: 1px solid var(--border-light); padding: 25px; border-radius: 6px; border-top: 3px solid var(--accent);">
+          <h4 style="font-family: var(--font-heading); font-size: 20px; color: var(--dark-primary); margin-bottom: 8px;">
+            ПП "Промнастил"
+          </h4>
+          <p style="font-size: 14.5px; color: #4b5563; margin-bottom: 12px;">
+            <strong>Локация:</strong> г. Тернополь, 46008
+          </p>
+          <p style="font-size: 14px; color: #4b5563; line-height: 1.6;">
+            Поставка промышленного оборудования и комплектующих.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Мы на выставках (С оригинального сайта hgma-wulf.de)
+       ========================================================================== -->
+  <section class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">История достижений</span>
+        <h2 class="section-title">Мы на выставках</h2>
+        <p class="section-desc">
+          Международное участие HGMA Wulf в крупнейших отраслевых выставках Европы и СНГ.
+        </p>
+      </div>
+
+      <div class="exhibitions-grid">
+        <div class="exhibit-card">
+          <div class="exhibit-year">21.04 - 23.04.2010</div>
+          <div class="exhibit-title">RESALE 2010 KARLSRUHE</div>
+          <div class="exhibit-desc">Ведущая мировая выставка подержанного оборудования и станков в Карлсруэ, Германия.</div>
+        </div>
+        <div class="exhibit-card">
+          <div class="exhibit-year">29.05 - 01.06.2007</div>
+          <div class="exhibit-title">WASTE TECH 2007 МОСКВА</div>
+          <div class="exhibit-desc">Международная выставка по управлению отходами, природоохранным технологиям и рециклингу.</div>
+        </div>
+        <div class="exhibit-card">
+          <div class="exhibit-year">АПРЕЛЬ 2007</div>
+          <div class="exhibit-title">RESALE 2007 KARLSRUHE</div>
+          <div class="exhibit-desc">Экспозиция оборудования по переработке полимеров и металлообрабатывающих центров.</div>
+        </div>
+        <div class="exhibit-card">
+          <div class="exhibit-year">ЯНВАРЬ 2007</div>
+          <div class="exhibit-title">ДНИ СВЕРДЛОВСКОЙ ОБЛАСТИ В БАВАРИИ</div>
+          <div class="exhibit-desc">Мюнхен, деловые переговоры по модернизации региональных производственных мощностей.</div>
+        </div>
+        <div class="exhibit-card">
+          <div class="exhibit-year">АПРЕЛЬ 2005</div>
+          <div class="exhibit-title">RESALE 2005 KARLSRUHE</div>
+          <div class="exhibit-desc">Заключение внешнеэкономических соглашений на поставку экструдеров и ТПА.</div>
+        </div>
+        <div class="exhibit-card">
+          <div class="exhibit-year">НОЯБРЬ 2004</div>
+          <div class="exhibit-title">РЕМАШ ЭКСПО 2004 МОСКВА</div>
+          <div class="exhibit-desc">Специализированная выставка восстановительного ремонта и модернизации машин.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Подвал (Footer — как на hgma-wulf.de в темно-синих тонах)
+       ========================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <img src="assets/images/logo.png" class="logo-white-footer" alt="ASUTEK & HGMA Wulf Logo" style="height: 48px; margin-bottom: 15px;" />
+          <p class="footer-about-text">
+            <strong>HGMA Wulf GmbH — Import Export Logistik</strong><br>
+            Новое и подержанное оборудование, машины и механизмы.<br>
+            Официальный партнерский ресурс компании <strong>ASUTEK</strong>.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Навигация</h4>
+          <ul class="footer-links">
+            <li><a href="index.html">Главная</a></li>
+            <li><a href="catalog.html">Наши товары</a></li>
+            <li><a href="customers.html">Заказчики</a></li>
+            <li><a href="exhibitions.html">Выставки</a></li>
+            <li><a href="about.html">О нас</a></li>
+            <li><a href="contacts.html">Контакты</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Категории товаров</h4>
+          <ul class="footer-links">
+            <li><a href="catalog.html?cat=construction">Гусеничные и колесные экскаваторы</a></li>
+            <li><a href="catalog.html?cat=metal">Обрабатывающие центры и станки</a></li>
+            <li><a href="catalog.html?cat=plastics">Термопластавтоматы (ТПА)</a></li>
+            <li><a href="catalog.html?cat=extruders">Экструзионные линии (ПВХ, ПЭ)</a></li>
+            <li><a href="catalog.html?cat=recycling">Прессы и пресс-ножницы</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Контакты в Германии</h4>
+          <ul class="footer-contacts-list">
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+              <span>HGMA Wulf GmbH, Brassertweg 72, 40591 Düsseldorf</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path></svg>
+              <span>Тел: +49-211-6 90 23 12</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path><polyline points="22,6 12,13 2,6"></polyline></svg>
+              <span>E-mail: office@hgma-wulf.de</span>
+            </li>
+            <li>
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+              <span>Директор: Eduard Wulf • HRB 44590</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container">
+        <div>
+          Copyright © 2013-2026 HGMA Wulf GmbH & ASUTEK. Все права защищены.
+        </div>
+        <div class="footer-bottom-links">
+          <a href="#">Конфиденциальность</a>
+          <a href="sitemap.xml">Карта сайта</a>
+          <a href="about.html">О компании</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==========================================================================
+       Модальные окна (Заказать звонок, Запрос КП, Карточка товара)
+       ========================================================================== -->
+  <!-- Окно «Заказать звонок» с точным текстом hgma-wulf.de -->
+  <div class="modal-overlay" id="modal-callback">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3>Заказать звонок</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 14.5px; color: #4b5563; margin-bottom: 20px;">
+          Оставьте ваши контактные данные и мы перезвоним вам
+        </p>
+        <form class="ajax-lead-form">
+          <input type="hidden" name="form_type" value="callback" />
+          <div class="form-group">
+            <label class="form-label">Имя</label>
+            <input type="text" name="name" class="form-control" placeholder="Имя" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-Mail</label>
+            <input type="email" name="email" class="form-control" placeholder="E-Mail" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Телефон</label>
+            <input type="tel" name="phone" class="form-control" placeholder="Телефон" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Текст</label>
+            <textarea name="message" class="form-control" rows="3" placeholder="Текст сообщения..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 10px;">
+            Отправить сообщение
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Окно запроса КП -->
+  <div class="modal-overlay" id="modal-inquiry">
+    <div class="modal-window">
+      <div class="modal-header">
+        <h3>Запрос коммерческого предложения</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p style="font-size: 14px; color: #4b5563; margin-bottom: 20px;">
+          Укажите модель станка или ваши требования, и эксперты ASUTEK & HGMA Wulf подготовят расчет с логистикой и визовым сопровождением.
+        </p>
+        <form class="ajax-lead-form">
+          <input type="hidden" name="form_type" value="quote_inquiry" />
+          <div class="form-group">
+            <label class="form-label">Имя / Организация</label>
+            <input type="text" name="name" class="form-control" placeholder="Имя" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Телефон</label>
+            <input type="tel" name="phone" class="form-control" placeholder="Телефон" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">E-Mail</label>
+            <input type="email" name="email" class="form-control" placeholder="E-Mail" required />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Интересующее оборудование</label>
+            <textarea id="inquiry-message" name="message" class="form-control" rows="3" placeholder="Артикул или модель оборудования..."></textarea>
+          </div>
+          <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 10px;">
+            Отправить запрос
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Модальное окно паспорта товара -->
+  <div class="modal-overlay" id="modal-product">
+    <div class="modal-window modal-lg">
+      <div class="modal-header">
+        <h3>Паспорт оборудования</h3>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="modal-body" id="modal-product-content">
+        <!-- Заполняется через JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Скрипты -->
+  <script src="js/main.js"></script>
+</body>
+</html>
