@@ -271,6 +271,13 @@ button, input, select, textarea {
   object-fit: contain;
 }
 
+.header-direct-line {
+  text-align: right;
+}
+@media (max-width: 767px) {
+  .header-direct-line { display: none; }
+}
+
 /* Nav Menu Bar */
 .nav-bar {
   background-color: var(--bg-light);
