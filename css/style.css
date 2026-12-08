@@ -192,18 +192,32 @@ button, input, select, textarea {
   gap: 12px 18px;
 }
 
-.top-contacts {
-  display: flex;
-  align-items: center;
-  gap: 8px 18px;
-  flex-wrap: wrap;
-  flex: 1 1 640px;
-}
-
 .contact-item {
   display: inline-flex;
   align-items: center;
   gap: 8px;
+}
+
+.contact-item-stack {
+  align-items: flex-start;
+}
+
+.contact-item-stack svg {
+  margin-top: 3px;
+}
+
+.contact-lines {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.45;
+}
+
+.top-contacts {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px 28px;
+  flex-wrap: wrap;
+  flex: 1 1 640px;
 }
 
 .contact-item svg {
