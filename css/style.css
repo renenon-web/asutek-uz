@@ -180,7 +180,7 @@ button, input, select, textarea {
   background-color: #ffffff;
   border-bottom: 1px solid var(--border-light);
   padding: 10px 0;
-  font-size: 13.5px;
+  font-size: 13px;
   color: var(--dark-subtext);
 }
 
@@ -189,14 +189,15 @@ button, input, select, textarea {
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 12px 18px;
 }
 
 .top-contacts {
   display: flex;
   align-items: center;
-  gap: 24px;
+  gap: 8px 18px;
   flex-wrap: wrap;
+  flex: 1 1 640px;
 }
 
 .contact-item {
@@ -218,7 +219,8 @@ button, input, select, textarea {
 .top-actions {
   display: flex;
   align-items: center;
-  gap: 16px;
+  gap: 14px;
+  flex-shrink: 0;
 }
 
 .badge-partner {
