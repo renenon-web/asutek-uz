@@ -467,7 +467,7 @@ function renderProducts() {
         </div>
         <div class="product-body">
           <div class="product-cat">${item.categoryName}${yearLabel}</div>
-          <h3 class="product-title">${item.name}</h3>
+          <h3 class="product-title"><a href="products/${item.id}.html">${item.name}</a></h3>
           
           <div class="product-specs">
             <div class="spec-row">
@@ -562,6 +562,9 @@ function showProductDetails(id) {
         <button class="btn btn-gold btn-sm" style="width: 100%;" onclick="inquireProduct('${product.id}')">
           Получить расчет стоимости с доставкой
         </button>
+        <a href="products/${product.id}.html" class="btn btn-outline-gold btn-sm" style="width: 100%; margin-top: 8px;">
+          Открыть страницу товара
+        </a>
       </div>
     </div>
 
