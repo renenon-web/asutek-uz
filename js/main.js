@@ -685,18 +685,61 @@ function initCalculator() {
   updateEstimate();
 }
 
+// Telegram notification settings for lead forms
+const TG_CONFIG = {
+  token: '9255710395:AAGEZrwmO6yiYO7HmmZsvwYpceG97Y_5K_8',
+  chatId: '612847550'
+};
+
+function escapeHtml(str) {
+  return String(str || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+}
+
 /**
  * Handle lead forms & toast notification
  */
 function initLeadForms() {
   const forms = document.querySelectorAll('.ajax-lead-form');
   forms.forEach(form => {
-    form.addEventListener('submit', (e) => {
+    form.addEventListener('submit', async (e) => {
       e.preventDefault();
-      
+
+      const submitBtn = form.querySelector('button[type="submit"]');
+      const originalHtml = submitBtn ? submitBtn.innerHTML : '';
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Отправка...';
+      }
+
       const formData = new FormData(form);
       const dataObj = Object.fromEntries(formData.entries());
       dataObj.timestamp = new Date().toISOString();
+
+      let formKind = dataObj.form_type;
+      if (!formKind) {
+        if (form.closest('#modal-callback')) formKind = 'callback';
+        else if (form.closest('#modal-inquiry')) formKind = 'quote_inquiry';
+        else formKind = 'lead';
+      }
+
+      const titleMap = {
+        callback: '📞 <b>Заказ обратного звонка — ASUTEK</b>',
+        quote_inquiry: '🏭 <b>Запрос КП / подбор оборудования — ASUTEK</b>',
+        contacts_form: '✉️ <b>Сообщение со страницы Контакты — ASUTEK</b>',
+        lead: '📩 <b>Новая заявка с сайта ASUTEK</b>'
+      };
+
+      const lines = [titleMap[formKind] || titleMap.lead, ''];
+      if (dataObj.name) lines.push(`👤 <b>Имя:</b> ${escapeHtml(dataObj.name)}`);
+      if (dataObj.phone) lines.push(`📱 <b>Телефон:</b> ${escapeHtml(dataObj.phone)}`);
+      if (dataObj.email) lines.push(`📧 <b>E-Mail:</b> ${escapeHtml(dataObj.email)}`);
+      if (dataObj.message) lines.push(`📝 <b>Сообщение:</b> ${escapeHtml(dataObj.message)}`);
+      lines.push('');
+      lines.push(`🌐 <b>Страница:</b> ${escapeHtml(window.location.href)}`);
+      lines.push(`🕒 <b>Время:</b> ${escapeHtml(new Date().toLocaleString('ru-RU'))}`);
 
       try {
         const stored = JSON.parse(localStorage.getItem('hgma_partner_leads') || '[]');
@@ -706,9 +749,34 @@ function initLeadForms() {
         console.error('LocalStorage write error:', err);
       }
 
-      document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
-      showToast('Ваша заявка успешно отправлена! Эксперт ASUTEK & HGMA Wulf свяжется с вами в течение 15 минут.');
-      form.reset();
+      try {
+        const res = await fetch(`https://api.telegram.org/bot${TG_CONFIG.token}/sendMessage`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            chat_id: TG_CONFIG.chatId,
+            text: lines.join('\n'),
+            parse_mode: 'HTML',
+            disable_web_page_preview: true
+          })
+        });
+        const result = await res.json();
+        if (!res.ok || !result.ok) {
+          throw new Error(result.description || 'Telegram API error');
+        }
+
+        document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
+        showToast('Ваша заявка успешно отправлена! Эксперт ASUTEK & HGMA Wulf свяжется с вами в течение 15 минут.');
+        form.reset();
+      } catch (err) {
+        console.error('Telegram send error:', err);
+        showToast('Ошибка отправки заявки. Позвоните нам по номеру +998 99 501 77 88.', true);
+      } finally {
+        if (submitBtn) {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = originalHtml;
+        }
+      }
     });
   });
 }
@@ -716,7 +784,7 @@ function initLeadForms() {
 /**
  * Toast Notice Alert
  */
-function showToast(message) {
+function showToast(message, isError = false) {
   let toast = document.getElementById('toast-notice');
   if (!toast) {
     toast = document.createElement('div');
@@ -724,13 +792,19 @@ function showToast(message) {
     toast.className = 'toast-notice';
     document.body.appendChild(toast);
   }
-  toast.innerHTML = `
-    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
-      <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
-      <polyline points="22 4 12 14.01 9 11.01"></polyline>
-    </svg>
-    <span>${message}</span>
-  `;
+  toast.style.background = isError ? '#dc2626' : '#10b981';
+  toast.innerHTML = isError
+    ? `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <circle cx="12" cy="12" r="10"></circle>
+        <line x1="15" y1="9" x2="9" y2="15"></line>
+        <line x1="9" y1="9" x2="15" y2="15"></line>
+      </svg>
+      <span>${message}</span>`
+    : `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path>
+        <polyline points="22 4 12 14.01 9 11.01"></polyline>
+      </svg>
+      <span>${message}</span>`;
   toast.classList.add('show');
   setTimeout(() => {
     toast.classList.remove('show');
