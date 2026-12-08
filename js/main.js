@@ -685,11 +685,8 @@ function initCalculator() {
   updateEstimate();
 }
 
-// Telegram notification settings for lead forms
-const TG_CONFIG = {
-  token: '9255710395:AAGEZrwmO6yiYO7HmmZsvwYpceG97Y_5K_8',
-  chatId: '612847550'
-};
+// Google Apps Script proxy endpoint (keeps Telegram bot token hidden from client code)
+const TG_PROXY_URL = 'https://script.google.com/macros/s/AKfycbz0Lojh0dtFSijliuZkTTBvzyWPtrXByb5eEp0MurCLiVKciln0sFxq_osnyYKaXa9M9g/exec';
 
 function escapeHtml(str) {
   return String(str || '')
@@ -750,19 +747,14 @@ function initLeadForms() {
       }
 
       try {
-        const res = await fetch(`https://api.telegram.org/bot${TG_CONFIG.token}/sendMessage`, {
+        const res = await fetch(TG_PROXY_URL, {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            chat_id: TG_CONFIG.chatId,
-            text: lines.join('\n'),
-            parse_mode: 'HTML',
-            disable_web_page_preview: true
-          })
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ text: lines.join('\n') })
         });
         const result = await res.json();
         if (!res.ok || !result.ok) {
-          throw new Error(result.description || 'Telegram API error');
+          throw new Error(result.error || result.description || 'Proxy API error');
         }
 
         document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
