@@ -1361,3 +1361,9 @@ button, input, select, textarea {
   .search-input-wrap input { width: 145px; }
   .search-input-wrap input:focus { width: 165px; }
 }
+
+@media (max-width: 576px) {
+  .site-logo img { height: 40px; }
+  .header-main .btn { padding: 9px 12px; font-size: 12px; letter-spacing: 0.3px; }
+  .nav-search-bar .btn-sm { padding: 6px 10px; font-size: 11.5px; }
+}

@@ -533,7 +533,7 @@ function renderProducts() {
       <div class="product-card" data-id="${item.id}">
         <div class="product-thumb">
           <img src="${ROOT_PREFIX}${item.image}" alt="${escapeHtml(itemName)}" loading="lazy" />
-          <span class="badge-article">${item.article}</span>
+          <span class="badge-article">${pField(item, 'article')}</span>
           <span class="badge-status">${itemStatus}</span>
         </div>
         <div class="product-body">
@@ -628,7 +628,7 @@ function showProductDetails(id) {
         <img src="${ROOT_PREFIX}${product.image}" alt="${escapeHtml(prodName)}" style="width: 100%; border-radius: 6px; object-fit: cover; height: 260px;" />
         <div style="margin-top: 15px; background: #f8fafc; padding: 12px; border-radius: 6px; font-size: 13px;">
           <div style="color: #64748b; margin-bottom: 4px;"><strong>${IS_EN ? 'Location:' : 'Локация:'}</strong> ${IS_EN ? 'HGMA Wulf GmbH Warehouse, Düsseldorf' : 'Склад HGMA Wulf GmbH, Дюссельдорф'}</div>
-          <div style="color: #64748b; margin-bottom: 4px;"><strong>${IS_EN ? 'Registry Article:' : 'Артикул в реестре:'}</strong> ${product.article}</div>
+          <div style="color: #64748b; margin-bottom: 4px;"><strong>${IS_EN ? 'Registry Article:' : 'Артикул в реестре:'}</strong> ${pField(product, 'article')}</div>
           <div style="color: #10b981; font-weight: 600;">${IS_EN ? '✓ Inspected by German engineers (CE)' : '✓ Проверен немецкими инженерами (CE)'}</div>
         </div>
       </div>
@@ -687,9 +687,10 @@ function inquireProduct(id) {
   const inputMsg = document.getElementById('inquiry-message');
   if (product && inputMsg) {
     const prodName = pField(product, 'name');
+    const prodArt = pField(product, 'article');
     inputMsg.value = IS_EN
-      ? `Hello! Please provide a commercial quotation and delivery calculation for: ${prodName} (Ref. ${product.article}).`
-      : `Здравствуйте! Прошу предоставить коммерческое предложение и расчет доставки оборудования: ${prodName} (Арт. ${product.article}).`;
+      ? `Hello! Please provide a commercial quotation and delivery calculation for: ${prodName} (Ref. ${prodArt}).`
+      : `Здравствуйте! Прошу предоставить коммерческое предложение и расчет доставки оборудования: ${prodName} (Арт. ${prodArt}).`;
   }
   openModal('modal-inquiry');
 }
