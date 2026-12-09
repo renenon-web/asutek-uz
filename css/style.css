@@ -367,6 +367,45 @@ button, input, select, textarea {
   display: flex;
   align-items: center;
   gap: 12px;
+  flex-shrink: 0;
+}
+
+.lang-switcher {
+  display: inline-flex;
+  align-items: center;
+  background: #ffffff;
+  border: 1px solid #d1d5db;
+  border-radius: 4px;
+  padding: 2px;
+  gap: 2px;
+  flex-shrink: 0;
+}
+
+.lang-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 34px;
+  height: 28px;
+  padding: 0 8px;
+  border-radius: 3px;
+  font-family: var(--font-heading);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.5px;
+  color: var(--dark-header);
+  transition: var(--transition);
+}
+
+.lang-btn:hover {
+  color: #f97316;
+  background: #fff7ed;
+}
+
+.lang-btn.active {
+  background: linear-gradient(135deg, #424242 0%, #f97316 100%);
+  color: #ffffff;
+  text-shadow: 0 1px 1px rgba(0, 0, 0, 0.35);
 }
 
 .search-input-wrap {
@@ -1307,6 +1346,11 @@ button, input, select, textarea {
   }
 }
 
+@media (max-width: 1120px) {
+  .nav-link { padding: 0 13px; font-size: 15px; }
+  .search-input-wrap input { width: 160px; }
+}
+
 @media (max-width: 768px) {
   .header-top { display: none; }
   .hero-title { font-size: 30px; }
@@ -1314,4 +1358,6 @@ button, input, select, textarea {
   .products-grid { grid-template-columns: 1fr; }
   .footer-grid { grid-template-columns: 1fr; }
   .visa-banner { flex-direction: column; align-items: flex-start; }
+  .search-input-wrap input { width: 145px; }
+  .search-input-wrap input:focus { width: 165px; }
 }

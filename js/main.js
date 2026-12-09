@@ -349,8 +349,28 @@ const FALLBACK_PRODUCTS = [
   }
 ];
 
+// Bilingual helpers (Russian default, English on /en/ or <html lang="en">)
+const IS_EN = document.documentElement.lang === 'en' || window.location.pathname.includes('/en/');
+const ROOT_PREFIX = document.documentElement.getAttribute('data-root') || '';
+
+function pField(item, field) {
+  if (!item) return '';
+  if (IS_EN) {
+    const enVal = item[field + '_en'];
+    if (enVal !== undefined && enVal !== null && enVal !== '') return enVal;
+  }
+  return item[field] || '';
+}
+
+function pSpecs(item) {
+  if (!item) return {};
+  if (IS_EN && item.specs_en && Object.keys(item.specs_en).length) return item.specs_en;
+  return item.specs || {};
+}
+
 // Document Ready
 document.addEventListener('DOMContentLoaded', () => {
+  initLanguageSwitcher();
   initCatalog();
   initSearch();
   initCategoryFilter();
@@ -359,6 +379,29 @@ document.addEventListener('DOMContentLoaded', () => {
   initLeadForms();
   initMobileMenu();
 });
+
+/**
+ * Language switcher state & query param preservation
+ */
+function initLanguageSwitcher() {
+  const btns = document.querySelectorAll('.lang-btn[data-lang]');
+  if (!btns.length) return;
+  const search = window.location.search || '';
+  btns.forEach(btn => {
+    const targetLang = btn.getAttribute('data-lang');
+    const href = btn.getAttribute('href');
+    if (href && search && !href.includes('?')) {
+      btn.setAttribute('href', href + search);
+    }
+    btn.addEventListener('click', () => {
+      try {
+        localStorage.setItem('asutek_lang', targetLang);
+      } catch (err) {
+        // ignore storage errors
+      }
+    });
+  });
+}
 
 /**
  * Initialize catalog data
@@ -378,7 +421,7 @@ async function initCatalog() {
   }
 
   try {
-    const res = await fetch('data/products.json');
+    const res = await fetch(`${ROOT_PREFIX}data/products.json`);
     if (res.ok) {
       allProducts = await res.json();
     } else {
@@ -424,9 +467,11 @@ function renderProducts() {
     const q = searchQuery.toLowerCase().trim();
     const matchQuery = !q ||
       (item.name || '').toLowerCase().includes(q) ||
+      (item.name_en || '').toLowerCase().includes(q) ||
       (item.article || '').toLowerCase().includes(q) ||
       (item.brand || '').toLowerCase().includes(q) ||
-      (item.categoryName || '').toLowerCase().includes(q);
+      (item.categoryName || '').toLowerCase().includes(q) ||
+      (item.categoryName_en || '').toLowerCase().includes(q);
     return matchCategory && matchQuery;
   });
 
@@ -435,58 +480,84 @@ function renderProducts() {
   const toShow = isHomePreview ? filtered.slice(0, 12) : filtered;
 
   if (countEl) {
-    countEl.textContent = `Показано позиций: ${toShow.length} из ${allProducts.length}`;
+    countEl.textContent = IS_EN
+      ? `Showing ${toShow.length} of ${allProducts.length} items`
+      : `Показано позиций: ${toShow.length} из ${allProducts.length}`;
   }
 
   if (filtered.length === 0) {
-    container.innerHTML = `
+    container.innerHTML = IS_EN
+      ? `
+      <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: #fff; border-radius: 8px;">
+        <h3 style="font-family: var(--font-heading); font-size: 20px; color: var(--dark-primary); margin-bottom: 8px;">No equipment found</h3>
+        <p style="color: #6b7280; font-size: 15px;">No equipment matched "${escapeHtml(searchQuery)}". Submit an inquiry and we will source the required machine in Germany!</p>
+        <button class="btn btn-gold btn-sm" onclick="openModal('modal-inquiry')" style="margin-top: 16px;">Request Machine Sourcing</button>
+      </div>
+    `
+      : `
       <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: #fff; border-radius: 8px;">
         <h3 style="font-family: var(--font-heading); font-size: 20px; color: var(--dark-primary); margin-bottom: 8px;">Ничего не найдено</h3>
-        <p style="color: #6b7280; font-size: 15px;">По запросу «${searchQuery}» оборудование не найдено. Оставьте заявку, и мы найдем необходимый станок в Германии!</p>
+        <p style="color: #6b7280; font-size: 15px;">По запросу «${escapeHtml(searchQuery)}» оборудование не найдено. Оставьте заявку, и мы найдем необходимый станок в Германии!</p>
         <button class="btn btn-gold btn-sm" onclick="openModal('modal-inquiry')" style="margin-top: 16px;">Запросить подбор станка</button>
       </div>
     `;
     return;
   }
 
+  const fallbackText = IS_EN ? 'On request' : 'По запросу';
+  const lblHours = IS_EN ? 'Operating hours:' : 'Наработка:';
+  const lblWeight = IS_EN ? 'Weight:' : 'Масса:';
+  const btnDetails = IS_EN ? 'Details' : 'Подробнее';
+  const btnQuote = IS_EN ? 'Request Quote' : 'Запросить КП';
+
   container.innerHTML = toShow.map(item => {
-    const specsPreview = Object.entries(item.specs || {}).slice(0, 3).map(([k, v]) => `
+    const itemName = pField(item, 'name');
+    const itemCat = pField(item, 'categoryName');
+    const itemStatus = pField(item, 'status');
+    const itemHours = pField(item, 'operatingHours') || fallbackText;
+    const itemWeight = pField(item, 'weight') || fallbackText;
+    const specsObj = pSpecs(item);
+
+    const specsPreview = Object.entries(specsObj).slice(0, 3).map(([k, v]) => `
       <div class="spec-row">
         <span class="spec-name">${k}:</span>
         <span class="spec-val">${v}</span>
       </div>
     `).join('');
-    const yearLabel = (item.year && item.year !== 'По запросу') ? ` • ${item.year} г.` : '';
+
+    const rawYear = item.year;
+    const hasYear = rawYear && rawYear !== 'По запросу' && rawYear !== 'On request';
+    const yearLabel = hasYear ? (IS_EN ? ` • ${rawYear}` : ` • ${rawYear} г.`) : '';
 
     return `
       <div class="product-card" data-id="${item.id}">
         <div class="product-thumb">
-          <img src="${item.image}" alt="${item.name}" loading="lazy" />
+          <img src="${ROOT_PREFIX}${item.image}" alt="${escapeHtml(itemName)}" loading="lazy" />
           <span class="badge-article">${item.article}</span>
-          <span class="badge-status">${item.status}</span>
+          <span class="badge-status">${itemStatus}</span>
         </div>
         <div class="product-body">
-          <div class="product-cat">${item.categoryName}${yearLabel}</div>
-          <h3 class="product-title"><a href="products/${item.id}.html">${item.name}</a></h3>
+          <div class="product-cat">${itemCat}${yearLabel}</div>
+          <h3 class="product-title"><a href="products/${item.id}.html">${escapeHtml(itemName)}</a></h3>
           
           <div class="product-specs">
             <div class="spec-row">
-              <span class="spec-name">Наработка:</span>
-              <span class="spec-val">${item.operatingHours || 'По запросу'}</span>
+              <span class="spec-name">${lblHours}</span>
+              <span class="spec-val">${itemHours}</span>
             </div>
             <div class="spec-row">
-              <span class="spec-name">Масса:</span>
-              <span class="spec-val">${item.weight || 'По запросу'}</span>
+              <span class="spec-name">${lblWeight}</span>
+              <span class="spec-val">${itemWeight}</span>
             </div>
             ${specsPreview}
           </div>
 
           <div class="product-card-actions">
             <button class="btn btn-outline-gold btn-sm" onclick="showProductDetails('${item.id}')">
-              Подробнее
+              ${btnDetails}
             </button>
             <button class="btn btn-hgma btn-sm" onclick="inquireProduct('${item.id}')">
-              <span>Запросить КП</span>
+              <span>${btnQuote}</span>
             </button>
           </div>
         </div>
@@ -534,7 +605,17 @@ function showProductDetails(id) {
   const content = document.getElementById('modal-product-content');
   if (!modal || !content) return;
 
-  const specsList = Object.entries(product.specs || {}).map(([k, v]) => `
+  const prodName = pField(product, 'name');
+  const prodCat = pField(product, 'categoryName');
+  const prodDesc = pField(product, 'description');
+  const prodHours = pField(product, 'operatingHours');
+  const prodPower = pField(product, 'power');
+  const prodWeight = pField(product, 'weight');
+  const rawYear = product.year;
+  const hasYear = rawYear && rawYear !== 'По запросу' && rawYear !== 'On request';
+  const yearDisplay = hasYear ? (IS_EN ? rawYear : `${rawYear} г.`) : (IS_EN ? 'On request' : 'По запросу');
+
+  const specsList = Object.entries(pSpecs(product)).map(([k, v]) => `
     <tr style="border-bottom: 1px solid #f1f5f9;">
       <td style="padding: 10px; font-weight: 600; color: #4b5563; width: 40%;">${k}</td>
       <td style="padding: 10px; color: #111827; font-weight: 600;">${v}</td>
@@ -544,50 +625,50 @@ function showProductDetails(id) {
   content.innerHTML = `
     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 25px;">
       <div>
-        <img src="${product.image}" alt="${product.name}" style="width: 100%; border-radius: 6px; object-fit: cover; height: 260px;" />
+        <img src="${ROOT_PREFIX}${product.image}" alt="${escapeHtml(prodName)}" style="width: 100%; border-radius: 6px; object-fit: cover; height: 260px;" />
         <div style="margin-top: 15px; background: #f8fafc; padding: 12px; border-radius: 6px; font-size: 13px;">
-          <div style="color: #64748b; margin-bottom: 4px;"><strong>Локация:</strong> Склад HGMA Wulf GmbH, Дюссельдорф</div>
-          <div style="color: #64748b; margin-bottom: 4px;"><strong>Артикул в реестре:</strong> ${product.article}</div>
-          <div style="color: #10b981; font-weight: 600;">✓ Проверен немецкими инженерами (CE)</div>
+          <div style="color: #64748b; margin-bottom: 4px;"><strong>${IS_EN ? 'Location:' : 'Локация:'}</strong> ${IS_EN ? 'HGMA Wulf GmbH Warehouse, Düsseldorf' : 'Склад HGMA Wulf GmbH, Дюссельдорф'}</div>
+          <div style="color: #64748b; margin-bottom: 4px;"><strong>${IS_EN ? 'Registry Article:' : 'Артикул в реестре:'}</strong> ${product.article}</div>
+          <div style="color: #10b981; font-weight: 600;">${IS_EN ? '✓ Inspected by German engineers (CE)' : '✓ Проверен немецкими инженерами (CE)'}</div>
         </div>
       </div>
       <div>
-        <div style="font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase;">${product.categoryName}</div>
+        <div style="font-size: 12px; font-weight: 700; color: var(--accent); text-transform: uppercase;">${prodCat}</div>
         <h2 style="font-family: var(--font-heading); font-size: 22px; color: var(--dark-primary); margin: 6px 0 14px 0; text-transform: uppercase;">
-          ${product.name}
+          ${escapeHtml(prodName)}
         </h2>
         <p style="font-size: 14px; color: #4b5563; line-height: 1.6; margin-bottom: 15px;">
-          ${product.description}
+          ${escapeHtml(prodDesc)}
         </p>
         <button class="btn btn-gold btn-sm" style="width: 100%;" onclick="inquireProduct('${product.id}')">
-          Получить расчет стоимости с доставкой
+          ${IS_EN ? 'Get Price & Delivery Quote' : 'Получить расчет стоимости с доставкой'}
         </button>
         <a href="products/${product.id}.html" class="btn btn-outline-gold btn-sm" style="width: 100%; margin-top: 8px;">
-          Открыть страницу товара
+          ${IS_EN ? 'Open Product Page' : 'Открыть страницу товара'}
         </a>
       </div>
     </div>
 
     <h4 style="font-family: var(--font-heading); font-size: 18px; text-transform: uppercase; margin-bottom: 10px;">
-      Технические характеристики:
+      ${IS_EN ? 'Technical Specifications:' : 'Технические характеристики:'}
     </h4>
     <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; background: #ffffff;">
       <tbody>
         <tr style="border-bottom: 1px solid #f1f5f9;">
-          <td style="padding: 10px; font-weight: 600; color: #4b5563;">Год выпуска</td>
-          <td style="padding: 10px; color: #111827; font-weight: 600;">${(product.year && product.year !== 'По запросу') ? product.year + ' г.' : 'По запросу'}</td>
+          <td style="padding: 10px; font-weight: 600; color: #4b5563;">${IS_EN ? 'Year' : 'Год выпуска'}</td>
+          <td style="padding: 10px; color: #111827; font-weight: 600;">${yearDisplay}</td>
         </tr>
         <tr style="border-bottom: 1px solid #f1f5f9;">
-          <td style="padding: 10px; font-weight: 600; color: #4b5563;">Наработка</td>
-          <td style="padding: 10px; color: #111827; font-weight: 600;">${product.operatingHours}</td>
+          <td style="padding: 10px; font-weight: 600; color: #4b5563;">${IS_EN ? 'Operating hours' : 'Наработка'}</td>
+          <td style="padding: 10px; color: #111827; font-weight: 600;">${prodHours}</td>
         </tr>
         <tr style="border-bottom: 1px solid #f1f5f9;">
-          <td style="padding: 10px; font-weight: 600; color: #4b5563;">Мощность привода</td>
-          <td style="padding: 10px; color: #111827; font-weight: 600;">${product.power}</td>
+          <td style="padding: 10px; font-weight: 600; color: #4b5563;">${IS_EN ? 'Drive power' : 'Мощность привода'}</td>
+          <td style="padding: 10px; color: #111827; font-weight: 600;">${prodPower}</td>
         </tr>
         <tr style="border-bottom: 1px solid #f1f5f9;">
-          <td style="padding: 10px; font-weight: 600; color: #4b5563;">Транспортный вес</td>
-          <td style="padding: 10px; color: #111827; font-weight: 600;">${product.weight}</td>
+          <td style="padding: 10px; font-weight: 600; color: #4b5563;">${IS_EN ? 'Transport weight' : 'Транспортный вес'}</td>
+          <td style="padding: 10px; color: #111827; font-weight: 600;">${prodWeight}</td>
         </tr>
         ${specsList}
       </tbody>
@@ -605,7 +686,10 @@ function inquireProduct(id) {
   const product = allProducts.find(p => p.id === id);
   const inputMsg = document.getElementById('inquiry-message');
   if (product && inputMsg) {
-    inputMsg.value = `Здравствуйте! Прошу предоставить коммерческое предложение и расчет доставки оборудования: ${product.name} (Арт. ${product.article}).`;
+    const prodName = pField(product, 'name');
+    inputMsg.value = IS_EN
+      ? `Hello! Please provide a commercial quotation and delivery calculation for: ${prodName} (Ref. ${product.article}).`
+      : `Здравствуйте! Прошу предоставить коммерческое предложение и расчет доставки оборудования: ${prodName} (Арт. ${product.article}).`;
   }
   openModal('modal-inquiry');
 }
@@ -676,9 +760,9 @@ function initCalculator() {
     const elCost = document.getElementById('calc-res-cost');
     const elVisa = document.getElementById('calc-res-visa');
 
-    if (elDays) elDays.textContent = `${days}-${days + 4} дней`;
-    if (elCost) elCost.textContent = `от ${costEur.toLocaleString('ru-RU')} €`;
-    if (elVisa) elVisa.textContent = `Включено в договор (3-5 дней)`;
+    if (elDays) elDays.textContent = IS_EN ? `${days}-${days + 4} days` : `${days}-${days + 4} дней`;
+    if (elCost) elCost.textContent = IS_EN ? `from €${costEur.toLocaleString('en-US')}` : `от ${costEur.toLocaleString('ru-RU')} €`;
+    if (elVisa) elVisa.textContent = IS_EN ? `Included in contract (3-5 days)` : `Включено в договор (3-5 дней)`;
   }
 
   weightInput.addEventListener('input', updateEstimate);
@@ -711,7 +795,7 @@ function initLeadForms() {
       const originalHtml = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = 'Отправка...';
+        submitBtn.textContent = IS_EN ? 'Sending...' : 'Отправка...';
       }
 
       const formData = new FormData(form);
@@ -733,6 +817,7 @@ function initLeadForms() {
       };
 
       const lines = [titleMap[formKind] || titleMap.lead, ''];
+      if (IS_EN) lines.push(`🌍 <b>Язык сайта:</b> EN`);
       if (dataObj.name) lines.push(`👤 <b>Имя:</b> ${escapeHtml(dataObj.name)}`);
       if (dataObj.phone) lines.push(`📱 <b>Телефон:</b> ${escapeHtml(dataObj.phone)}`);
       if (dataObj.email) lines.push(`📧 <b>E-Mail:</b> ${escapeHtml(dataObj.email)}`);
@@ -761,11 +846,15 @@ function initLeadForms() {
         }
 
         document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
-        showToast('Ваша заявка успешно отправлена! Эксперт ASUTEK & HGMA Wulf свяжется с вами в течение 15 минут.');
+        showToast(IS_EN
+          ? 'Your request has been sent! An ASUTEK & HGMA Wulf specialist will contact you within 15 minutes.'
+          : 'Ваша заявка успешно отправлена! Эксперт ASUTEK & HGMA Wulf свяжется с вами в течение 15 минут.');
         form.reset();
       } catch (err) {
         console.error('Telegram send error:', err);
-        showToast('Ошибка отправки заявки. Позвоните нам по номеру +998 99 501 77 88.', true);
+        showToast(IS_EN
+          ? 'Submission error. Please call us at +998 99 501 77 88.'
+          : 'Ошибка отправки заявки. Позвоните нам по номеру +998 99 501 77 88.', true);
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
