@@ -1,5 +1,5 @@
 /**
- * HGMA Wulf GmbH & ASUTEK - Partner Site JavaScript
+ * ASUTEK - Partner Site JavaScript
  * Handles catalog rendering, filters, search, modals, calculator, and lead capture.
  */
 
@@ -8,7 +8,7 @@ let allProducts = [];
 let activeCategory = 'all';
 let searchQuery = '';
 
-// Exact real products matching hgma-wulf.de
+// Fallback equipment catalog
 const FALLBACK_PRODUCTS = [
   {
     "id": "exe-119",
@@ -21,8 +21,8 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "6 450 м/ч",
     "power": "110 кВт / 148 л.с.",
     "weight": "21 500 кг",
-    "status": "В наличии (Дюссельдорф)",
-    "description": "Надежный тяжелый гусеничный экскаватор Caterpillar 320DL в отличном техническом состоянии. Прошел полную диагностику немецкими специалистами HGMA Wulf. Дополнительные гидролинии под гидромолот и гидроножницы, кондиционер, система автоматической смазки.",
+    "status": "В наличии (Германия)",
+    "description": "Надежный тяжелый гусеничный экскаватор Caterpillar 320DL в отличном техническом состоянии. Прошел полную диагностику немецкими специалистами. Дополнительные гидролинии под гидромолот и гидроножницы, кондиционер, система автоматической смазки.",
     "specs": {
       "Двигатель": "Cat C6.4 ACERT",
       "Глубина копания": "6 720 мм",
@@ -43,7 +43,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "5 800 м/ч",
     "power": "68 кВт / 92 л.с.",
     "weight": "8 425 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Универсальный экскаватор-погрузчик JCB 3CX Super Tele с телескопической рукоятью и челюстным ковшом 4-в-1. Равновеликие колеса, полноповоротный крабовый ход.",
     "specs": {
       "Двигатель": "JCB Dieselmax Turbo",
@@ -64,7 +64,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "4 200 м/ч",
     "power": "101 кВт",
     "weight": "11 200 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Тяжелый телескопический погрузчик Merlo Panoramic P72.10. Грузоподъемность 7.2 тонны, вылет стрелы 10 метров. Гидростатическая трансмиссия, кабина с панорамным остеклением.",
     "specs": {
       "Грузоподъемность": "7 200 кг",
@@ -85,7 +85,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "7 100 м/ч",
     "power": "119 кВт",
     "weight": "16 000 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Тяжелый трехосный автогрейдер немецкого производства HBM-NOBAS с тандемным приводом 6х4, средним грейдерным и передним бульдозерным отвалом.",
     "specs": {
       "Двигатель": "Cummins QSB 6.7",
@@ -106,7 +106,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "3 100 ч",
     "power": "Гидравлический привод",
     "weight": "6 800 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Специализированный полуприцеп-самопогрузчик BROM BSDC для автоматической погрузки, разгрузки и транспортировки 20-футовых морских и промышленных контейнеров.",
     "specs": {
       "Тип контейнеров": "20 ft ISO",
@@ -127,7 +127,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "14 200 ч",
     "power": "22 кВт",
     "weight": "7 500 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Высокоточный японский токарно-фрезерный обрабатывающий центр Mazak с ЧПУ Mazatrol. Позволяет выполнять токарную и 4-осевую фрезерную обработку за одну установку детали.",
     "specs": {
       "Система ЧПУ": "Mazatrol Matrix",
@@ -148,7 +148,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "16 500 ч",
     "power": "37 кВт",
     "weight": "24 000 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Тяжелый прецизионный портальный обрабатывающий центр HEMER серии HP для обработки крупногабаритных пресс-форм, штампов и станин.",
     "specs": {
       "Система ЧПУ": "Heidenhain iTNC",
@@ -169,7 +169,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "11 200 ч",
     "power": "15 кВт",
     "weight": "4 500 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Автоматический высокопроизводительный пружинонавивочный автомат мирового лидера WAFIOS (Германия) для навивки пружин сжатия, растяжения и кручения.",
     "specs": {
       "Диаметр проволоки": "1.5 - 6.0 мм",
@@ -190,7 +190,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "9 800 ч",
     "power": "7.5 кВт",
     "weight": "2 200 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Промышленный двухроликовый резьбонакатной полуавтомат для холодного накатывания метрической, трапецеидальной резьбы, шлицев и профилей на валах.",
     "specs": {
       "Усилие накатки": "125 кН (12.5 тонн)",
@@ -211,7 +211,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "15 400 ч",
     "power": "22 кВт",
     "weight": "3 900 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Компактный и экономичный термопластавтомат немецкого лидера Dr. Boy GmbH. Сервоприводная гидравлика, блок управления Procan ALPHA.",
     "specs": {
       "Усилие смыкания": "900 кН (90 тонн)",
@@ -232,7 +232,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "19 800 ч",
     "power": "110 кВт",
     "weight": "65 000 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Сверхмощный промышленный термопластавтомат австрийского концерна Battenfeld с гидравлическим узлом смыкания HM. Для крупногабаритных изделий, ящиков, автокомпонентов.",
     "specs": {
       "Усилие смыкания": "20 000 кН (2 000 тонн)",
@@ -253,7 +253,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "17 600 ч",
     "power": "55 кВт",
     "weight": "8 500 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Комплексная экструзионная линия KROOS на базе двухшнекового конического экструдера KDS 85 для производства оконного профиля, сайдинга и кабель-каналов из жесткого ПВХ.",
     "specs": {
       "Тип шнеков": "Конические двухшнековые (85 мм)",
@@ -274,7 +274,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "13 400 ч",
     "power": "75 кВт",
     "weight": "12 000 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Высокотехнологичная экструзионная линия Hans Weber Maschinenfabrik для производства древесно-полимерного композита (ДПК / WPC), декинга, террасной доски.",
     "specs": {
       "Экструдер": "Двухшнековый параллельный Weber DS 9",
@@ -295,7 +295,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "16 100 ч",
     "power": "45 кВт",
     "weight": "7 200 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Австрийская экструзионная линия Maplan для производства высокоточных технических и строительных профилей. Высокая стабильность геометрии и пластикации.",
     "specs": {
       "Диаметр шнеков": "60 мм / 28D",
@@ -316,7 +316,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "6 900 ч",
     "power": "45 кВт",
     "weight": "5 400 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Тяжелый одновальный шредер Hohburg HB 20 с гидравлическим подпрессовщиком для измельчения поддонов, бруса, ДСП и древесных отходов в технологическую щепу.",
     "specs": {
       "Диаметр ротора": "360 мм",
@@ -337,7 +337,7 @@ const FALLBACK_PRODUCTS = [
     "operatingHours": "7 800 ч",
     "power": "Дизель CAT 260 кВт",
     "weight": "19 000 кг",
-    "status": "В наличии (Дюссельдорф)",
+    "status": "В наличии (Германия)",
     "description": "Первичный тихоходный синхронный двухроторный измельчитель Hammel VB. Перемалывает строительный мусор, бревна, шпалы, кузова автомобилей и смешанный металлолом.",
     "specs": {
       "Принцип": "Тихоходные роторы высокого крутящего момента",
@@ -374,7 +374,7 @@ const UI_I18N = {
     quoteBtn: 'Запросить КП',
     yearFmt: y => `${y} г.`,
     locLabel: 'Локация:',
-    locVal: 'Склад HGMA Wulf GmbH, Дюссельдорф',
+    locVal: 'Склад партнера в Германии',
     artLabel: 'Артикул в реестре:',
     ceBadge: '✓ Проверен немецкими инженерами (CE)',
     calcDeliveryBtn: 'Получить расчет стоимости с доставкой',
@@ -389,7 +389,7 @@ const UI_I18N = {
     costFmt: c => `от ${c.toLocaleString('ru-RU')} €`,
     visaText: 'Включено в договор (3-5 дней)',
     sending: 'Отправка...',
-    toastOk: 'Ваша заявка успешно отправлена! Эксперт ASUTEK & HGMA Wulf свяжется с вами в течение 15 минут.',
+    toastOk: 'Ваша заявка успешно отправлена! Специалист ASUTEK свяжется с вами в течение 15 минут.',
     toastErr: 'Ошибка отправки заявки. Позвоните нам по номеру +998 99 501 77 88.'
   },
   en: {
@@ -405,7 +405,7 @@ const UI_I18N = {
     quoteBtn: 'Request Quote',
     yearFmt: y => `${y}`,
     locLabel: 'Location:',
-    locVal: 'HGMA Wulf GmbH Warehouse, Düsseldorf',
+    locVal: 'German Partner Warehouse, Germany',
     artLabel: 'Registry Article:',
     ceBadge: '✓ Inspected by German engineers (CE)',
     calcDeliveryBtn: 'Get Price & Delivery Quote',
@@ -420,7 +420,7 @@ const UI_I18N = {
     costFmt: c => `from €${c.toLocaleString('en-US')}`,
     visaText: 'Included in contract (3-5 days)',
     sending: 'Sending...',
-    toastOk: 'Your request has been sent! An ASUTEK & HGMA Wulf specialist will contact you within 15 minutes.',
+    toastOk: 'Your request has been sent! An ASUTEK specialist will contact you within 15 minutes.',
     toastErr: 'Submission error. Please call us at +998 99 501 77 88.'
   },
   de: {
@@ -436,7 +436,7 @@ const UI_I18N = {
     quoteBtn: 'Angebot anfordern',
     yearFmt: y => `Bj. ${y}`,
     locLabel: 'Standort:',
-    locVal: 'Lager HGMA Wulf GmbH, Düsseldorf',
+    locVal: 'Lager des deutschen Partners, Deutschland',
     artLabel: 'Artikelnummer:',
     ceBadge: '✓ Geprüft von deutschen Ingenieuren (CE)',
     calcDeliveryBtn: 'Preis & Lieferkosten anfragen',
@@ -451,7 +451,7 @@ const UI_I18N = {
     costFmt: c => `ab ${c.toLocaleString('de-DE')} €`,
     visaText: 'Im Vertrag enthalten (3–5 Tage)',
     sending: 'Wird gesendet...',
-    toastOk: 'Ihre Anfrage wurde gesendet! Ein Spezialist von ASUTEK & HGMA Wulf meldet sich innerhalb von 15 Minuten bei Ihnen.',
+    toastOk: 'Ihre Anfrage wurde gesendet! Ein ASUTEK-Spezialist meldet sich innerhalb von 15 Minuten bei Ihnen.',
     toastErr: 'Fehler beim Senden. Bitte rufen Sie uns unter +998 99 501 77 88 an.'
   }
 };
