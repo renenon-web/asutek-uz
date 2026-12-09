@@ -349,14 +349,120 @@ const FALLBACK_PRODUCTS = [
   }
 ];
 
-// Bilingual helpers (Russian default, English on /en/ or <html lang="en">)
-const IS_EN = document.documentElement.lang === 'en' || window.location.pathname.includes('/en/');
+// Multilingual helpers (ru default, en on /en/, de on /de/)
+const LANG = (() => {
+  const htmlLang = (document.documentElement.lang || '').toLowerCase();
+  if (htmlLang === 'en' || htmlLang === 'de') return htmlLang;
+  const p = window.location.pathname;
+  if (p.includes('/en/')) return 'en';
+  if (p.includes('/de/')) return 'de';
+  return 'ru';
+})();
 const ROOT_PREFIX = document.documentElement.getAttribute('data-root') || '';
+
+const UI_I18N = {
+  ru: {
+    locale: 'ru-RU',
+    shownOf: (a, b) => `Показано позиций: ${a} из ${b}`,
+    emptyTitle: 'Ничего не найдено',
+    emptyText: q => `По запросу «${q}» оборудование не найдено. Оставьте заявку, и мы найдем необходимый станок в Германии!`,
+    emptyBtn: 'Запросить подбор станка',
+    onRequest: 'По запросу',
+    hoursLbl: 'Наработка:',
+    weightLbl: 'Масса:',
+    detailsBtn: 'Подробнее',
+    quoteBtn: 'Запросить КП',
+    yearFmt: y => `${y} г.`,
+    locLabel: 'Локация:',
+    locVal: 'Склад HGMA Wulf GmbH, Дюссельдорф',
+    artLabel: 'Артикул в реестре:',
+    ceBadge: '✓ Проверен немецкими инженерами (CE)',
+    calcDeliveryBtn: 'Получить расчет стоимости с доставкой',
+    openPageBtn: 'Открыть страницу товара',
+    specsTitle: 'Технические характеристики:',
+    yearRow: 'Год выпуска',
+    hoursRow: 'Наработка',
+    powerRow: 'Мощность привода',
+    weightRow: 'Транспортный вес',
+    inquiryTemplate: (name, art) => `Здравствуйте! Прошу предоставить коммерческое предложение и расчет доставки оборудования: ${name} (Арт. ${art}).`,
+    daysFmt: (d1, d2) => `${d1}-${d2} дней`,
+    costFmt: c => `от ${c.toLocaleString('ru-RU')} €`,
+    visaText: 'Включено в договор (3-5 дней)',
+    sending: 'Отправка...',
+    toastOk: 'Ваша заявка успешно отправлена! Эксперт ASUTEK & HGMA Wulf свяжется с вами в течение 15 минут.',
+    toastErr: 'Ошибка отправки заявки. Позвоните нам по номеру +998 99 501 77 88.'
+  },
+  en: {
+    locale: 'en-US',
+    shownOf: (a, b) => `Showing ${a} of ${b} items`,
+    emptyTitle: 'No equipment found',
+    emptyText: q => `No equipment matched "${q}". Submit an inquiry and we will source the required machine in Germany!`,
+    emptyBtn: 'Request Machine Sourcing',
+    onRequest: 'On request',
+    hoursLbl: 'Operating hours:',
+    weightLbl: 'Weight:',
+    detailsBtn: 'Details',
+    quoteBtn: 'Request Quote',
+    yearFmt: y => `${y}`,
+    locLabel: 'Location:',
+    locVal: 'HGMA Wulf GmbH Warehouse, Düsseldorf',
+    artLabel: 'Registry Article:',
+    ceBadge: '✓ Inspected by German engineers (CE)',
+    calcDeliveryBtn: 'Get Price & Delivery Quote',
+    openPageBtn: 'Open Product Page',
+    specsTitle: 'Technical Specifications:',
+    yearRow: 'Year',
+    hoursRow: 'Operating hours',
+    powerRow: 'Drive power',
+    weightRow: 'Transport weight',
+    inquiryTemplate: (name, art) => `Hello! Please provide a commercial quotation and delivery calculation for: ${name} (Ref. ${art}).`,
+    daysFmt: (d1, d2) => `${d1}-${d2} days`,
+    costFmt: c => `from €${c.toLocaleString('en-US')}`,
+    visaText: 'Included in contract (3-5 days)',
+    sending: 'Sending...',
+    toastOk: 'Your request has been sent! An ASUTEK & HGMA Wulf specialist will contact you within 15 minutes.',
+    toastErr: 'Submission error. Please call us at +998 99 501 77 88.'
+  },
+  de: {
+    locale: 'de-DE',
+    shownOf: (a, b) => `Angezeigt: ${a} von ${b} Positionen`,
+    emptyTitle: 'Keine Maschinen gefunden',
+    emptyText: q => `Für „${q}“ wurden keine Maschinen gefunden. Senden Sie uns eine Anfrage und wir beschaffen die passende Anlage in Deutschland!`,
+    emptyBtn: 'Maschinenauswahl anfragen',
+    onRequest: 'Auf Anfrage',
+    hoursLbl: 'Betriebsstunden:',
+    weightLbl: 'Gewicht:',
+    detailsBtn: 'Details',
+    quoteBtn: 'Angebot anfordern',
+    yearFmt: y => `Bj. ${y}`,
+    locLabel: 'Standort:',
+    locVal: 'Lager HGMA Wulf GmbH, Düsseldorf',
+    artLabel: 'Artikelnummer:',
+    ceBadge: '✓ Geprüft von deutschen Ingenieuren (CE)',
+    calcDeliveryBtn: 'Preis & Lieferkosten anfragen',
+    openPageBtn: 'Produktseite öffnen',
+    specsTitle: 'Technische Daten:',
+    yearRow: 'Baujahr',
+    hoursRow: 'Betriebsstunden',
+    powerRow: 'Antriebsleistung',
+    weightRow: 'Transportgewicht',
+    inquiryTemplate: (name, art) => `Guten Tag! Bitte senden Sie mir ein Angebot inkl. Lieferkalkulation für: ${name} (Art.-Nr. ${art}).`,
+    daysFmt: (d1, d2) => `${d1}-${d2} Tage`,
+    costFmt: c => `ab ${c.toLocaleString('de-DE')} €`,
+    visaText: 'Im Vertrag enthalten (3–5 Tage)',
+    sending: 'Wird gesendet...',
+    toastOk: 'Ihre Anfrage wurde gesendet! Ein Spezialist von ASUTEK & HGMA Wulf meldet sich innerhalb von 15 Minuten bei Ihnen.',
+    toastErr: 'Fehler beim Senden. Bitte rufen Sie uns unter +998 99 501 77 88 an.'
+  }
+};
+const T = UI_I18N[LANG] || UI_I18N.ru;
 
 function pField(item, field) {
   if (!item) return '';
-  if (IS_EN) {
-    const enVal = item[field + '_en'];
+  if (LANG !== 'ru') {
+    const locVal = item[`${field}_${LANG}`];
+    if (locVal !== undefined && locVal !== null && locVal !== '') return locVal;
+    const enVal = item[`${field}_en`];
     if (enVal !== undefined && enVal !== null && enVal !== '') return enVal;
   }
   return item[field] || '';
@@ -364,7 +470,11 @@ function pField(item, field) {
 
 function pSpecs(item) {
   if (!item) return {};
-  if (IS_EN && item.specs_en && Object.keys(item.specs_en).length) return item.specs_en;
+  if (LANG !== 'ru') {
+    const locSpecs = item[`specs_${LANG}`];
+    if (locSpecs && Object.keys(locSpecs).length) return locSpecs;
+    if (item.specs_en && Object.keys(item.specs_en).length) return item.specs_en;
+  }
   return item.specs || {};
 }
 
@@ -468,10 +578,13 @@ function renderProducts() {
     const matchQuery = !q ||
       (item.name || '').toLowerCase().includes(q) ||
       (item.name_en || '').toLowerCase().includes(q) ||
+      (item.name_de || '').toLowerCase().includes(q) ||
       (item.article || '').toLowerCase().includes(q) ||
+      (item.article_en || '').toLowerCase().includes(q) ||
       (item.brand || '').toLowerCase().includes(q) ||
       (item.categoryName || '').toLowerCase().includes(q) ||
-      (item.categoryName_en || '').toLowerCase().includes(q);
+      (item.categoryName_en || '').toLowerCase().includes(q) ||
+      (item.categoryName_de || '').toLowerCase().includes(q);
     return matchCategory && matchQuery;
   });
 
@@ -480,42 +593,26 @@ function renderProducts() {
   const toShow = isHomePreview ? filtered.slice(0, 12) : filtered;
 
   if (countEl) {
-    countEl.textContent = IS_EN
-      ? `Showing ${toShow.length} of ${allProducts.length} items`
-      : `Показано позиций: ${toShow.length} из ${allProducts.length}`;
+    countEl.textContent = T.shownOf(toShow.length, allProducts.length);
   }
 
   if (filtered.length === 0) {
-    container.innerHTML = IS_EN
-      ? `
+    container.innerHTML = `
       <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: #fff; border-radius: 8px;">
-        <h3 style="font-family: var(--font-heading); font-size: 20px; color: var(--dark-primary); margin-bottom: 8px;">No equipment found</h3>
-        <p style="color: #6b7280; font-size: 15px;">No equipment matched "${escapeHtml(searchQuery)}". Submit an inquiry and we will source the required machine in Germany!</p>
-        <button class="btn btn-gold btn-sm" onclick="openModal('modal-inquiry')" style="margin-top: 16px;">Request Machine Sourcing</button>
-      </div>
-    `
-      : `
-      <div style="grid-column: 1 / -1; text-align: center; padding: 40px; background: #fff; border-radius: 8px;">
-        <h3 style="font-family: var(--font-heading); font-size: 20px; color: var(--dark-primary); margin-bottom: 8px;">Ничего не найдено</h3>
-        <p style="color: #6b7280; font-size: 15px;">По запросу «${escapeHtml(searchQuery)}» оборудование не найдено. Оставьте заявку, и мы найдем необходимый станок в Германии!</p>
-        <button class="btn btn-gold btn-sm" onclick="openModal('modal-inquiry')" style="margin-top: 16px;">Запросить подбор станка</button>
+        <h3 style="font-family: var(--font-heading); font-size: 20px; color: var(--dark-primary); margin-bottom: 8px;">${T.emptyTitle}</h3>
+        <p style="color: #6b7280; font-size: 15px;">${T.emptyText(escapeHtml(searchQuery))}</p>
+        <button class="btn btn-gold btn-sm" onclick="openModal('modal-inquiry')" style="margin-top: 16px;">${T.emptyBtn}</button>
       </div>
     `;
     return;
   }
 
-  const fallbackText = IS_EN ? 'On request' : 'По запросу';
-  const lblHours = IS_EN ? 'Operating hours:' : 'Наработка:';
-  const lblWeight = IS_EN ? 'Weight:' : 'Масса:';
-  const btnDetails = IS_EN ? 'Details' : 'Подробнее';
-  const btnQuote = IS_EN ? 'Request Quote' : 'Запросить КП';
-
   container.innerHTML = toShow.map(item => {
     const itemName = pField(item, 'name');
     const itemCat = pField(item, 'categoryName');
     const itemStatus = pField(item, 'status');
-    const itemHours = pField(item, 'operatingHours') || fallbackText;
-    const itemWeight = pField(item, 'weight') || fallbackText;
+    const itemHours = pField(item, 'operatingHours') || T.onRequest;
+    const itemWeight = pField(item, 'weight') || T.onRequest;
     const specsObj = pSpecs(item);
 
     const specsPreview = Object.entries(specsObj).slice(0, 3).map(([k, v]) => `
@@ -526,8 +623,8 @@ function renderProducts() {
     `).join('');
 
     const rawYear = item.year;
-    const hasYear = rawYear && rawYear !== 'По запросу' && rawYear !== 'On request';
-    const yearLabel = hasYear ? (IS_EN ? ` • ${rawYear}` : ` • ${rawYear} г.`) : '';
+    const hasYear = rawYear && rawYear !== 'По запросу' && rawYear !== 'On request' && rawYear !== 'Auf Anfrage';
+    const yearLabel = hasYear ? ` • ${T.yearFmt(rawYear)}` : '';
 
     return `
       <div class="product-card" data-id="${item.id}">
@@ -542,11 +639,11 @@ function renderProducts() {
           
           <div class="product-specs">
             <div class="spec-row">
-              <span class="spec-name">${lblHours}</span>
+              <span class="spec-name">${T.hoursLbl}</span>
               <span class="spec-val">${itemHours}</span>
             </div>
             <div class="spec-row">
-              <span class="spec-name">${lblWeight}</span>
+              <span class="spec-name">${T.weightLbl}</span>
               <span class="spec-val">${itemWeight}</span>
             </div>
             ${specsPreview}
@@ -554,10 +651,10 @@ function renderProducts() {
 
           <div class="product-card-actions">
             <button class="btn btn-outline-gold btn-sm" onclick="showProductDetails('${item.id}')">
-              ${btnDetails}
+              ${T.detailsBtn}
             </button>
             <button class="btn btn-hgma btn-sm" onclick="inquireProduct('${item.id}')">
-              <span>${btnQuote}</span>
+              <span>${T.quoteBtn}</span>
             </button>
           </div>
         </div>
@@ -612,8 +709,8 @@ function showProductDetails(id) {
   const prodPower = pField(product, 'power');
   const prodWeight = pField(product, 'weight');
   const rawYear = product.year;
-  const hasYear = rawYear && rawYear !== 'По запросу' && rawYear !== 'On request';
-  const yearDisplay = hasYear ? (IS_EN ? rawYear : `${rawYear} г.`) : (IS_EN ? 'On request' : 'По запросу');
+  const hasYear = rawYear && rawYear !== 'По запросу' && rawYear !== 'On request' && rawYear !== 'Auf Anfrage';
+  const yearDisplay = hasYear ? T.yearFmt(rawYear) : T.onRequest;
 
   const specsList = Object.entries(pSpecs(product)).map(([k, v]) => `
     <tr style="border-bottom: 1px solid #f1f5f9;">
@@ -627,9 +724,9 @@ function showProductDetails(id) {
       <div>
         <img src="${ROOT_PREFIX}${product.image}" alt="${escapeHtml(prodName)}" style="width: 100%; border-radius: 6px; object-fit: cover; height: 260px;" />
         <div style="margin-top: 15px; background: #f8fafc; padding: 12px; border-radius: 6px; font-size: 13px;">
-          <div style="color: #64748b; margin-bottom: 4px;"><strong>${IS_EN ? 'Location:' : 'Локация:'}</strong> ${IS_EN ? 'HGMA Wulf GmbH Warehouse, Düsseldorf' : 'Склад HGMA Wulf GmbH, Дюссельдорф'}</div>
-          <div style="color: #64748b; margin-bottom: 4px;"><strong>${IS_EN ? 'Registry Article:' : 'Артикул в реестре:'}</strong> ${pField(product, 'article')}</div>
-          <div style="color: #10b981; font-weight: 600;">${IS_EN ? '✓ Inspected by German engineers (CE)' : '✓ Проверен немецкими инженерами (CE)'}</div>
+          <div style="color: #64748b; margin-bottom: 4px;"><strong>${T.locLabel}</strong> ${T.locVal}</div>
+          <div style="color: #64748b; margin-bottom: 4px;"><strong>${T.artLabel}</strong> ${pField(product, 'article')}</div>
+          <div style="color: #10b981; font-weight: 600;">${T.ceBadge}</div>
         </div>
       </div>
       <div>
@@ -641,33 +738,33 @@ function showProductDetails(id) {
           ${escapeHtml(prodDesc)}
         </p>
         <button class="btn btn-gold btn-sm" style="width: 100%;" onclick="inquireProduct('${product.id}')">
-          ${IS_EN ? 'Get Price & Delivery Quote' : 'Получить расчет стоимости с доставкой'}
+          ${T.calcDeliveryBtn}
         </button>
         <a href="products/${product.id}.html" class="btn btn-outline-gold btn-sm" style="width: 100%; margin-top: 8px;">
-          ${IS_EN ? 'Open Product Page' : 'Открыть страницу товара'}
+          ${T.openPageBtn}
         </a>
       </div>
     </div>
 
     <h4 style="font-family: var(--font-heading); font-size: 18px; text-transform: uppercase; margin-bottom: 10px;">
-      ${IS_EN ? 'Technical Specifications:' : 'Технические характеристики:'}
+      ${T.specsTitle}
     </h4>
     <table style="width: 100%; border-collapse: collapse; font-size: 13.5px; background: #ffffff;">
       <tbody>
         <tr style="border-bottom: 1px solid #f1f5f9;">
-          <td style="padding: 10px; font-weight: 600; color: #4b5563;">${IS_EN ? 'Year' : 'Год выпуска'}</td>
+          <td style="padding: 10px; font-weight: 600; color: #4b5563;">${T.yearRow}</td>
           <td style="padding: 10px; color: #111827; font-weight: 600;">${yearDisplay}</td>
         </tr>
         <tr style="border-bottom: 1px solid #f1f5f9;">
-          <td style="padding: 10px; font-weight: 600; color: #4b5563;">${IS_EN ? 'Operating hours' : 'Наработка'}</td>
+          <td style="padding: 10px; font-weight: 600; color: #4b5563;">${T.hoursRow}</td>
           <td style="padding: 10px; color: #111827; font-weight: 600;">${prodHours}</td>
         </tr>
         <tr style="border-bottom: 1px solid #f1f5f9;">
-          <td style="padding: 10px; font-weight: 600; color: #4b5563;">${IS_EN ? 'Drive power' : 'Мощность привода'}</td>
+          <td style="padding: 10px; font-weight: 600; color: #4b5563;">${T.powerRow}</td>
           <td style="padding: 10px; color: #111827; font-weight: 600;">${prodPower}</td>
         </tr>
         <tr style="border-bottom: 1px solid #f1f5f9;">
-          <td style="padding: 10px; font-weight: 600; color: #4b5563;">${IS_EN ? 'Transport weight' : 'Транспортный вес'}</td>
+          <td style="padding: 10px; font-weight: 600; color: #4b5563;">${T.weightRow}</td>
           <td style="padding: 10px; color: #111827; font-weight: 600;">${prodWeight}</td>
         </tr>
         ${specsList}
@@ -686,11 +783,7 @@ function inquireProduct(id) {
   const product = allProducts.find(p => p.id === id);
   const inputMsg = document.getElementById('inquiry-message');
   if (product && inputMsg) {
-    const prodName = pField(product, 'name');
-    const prodArt = pField(product, 'article');
-    inputMsg.value = IS_EN
-      ? `Hello! Please provide a commercial quotation and delivery calculation for: ${prodName} (Ref. ${prodArt}).`
-      : `Здравствуйте! Прошу предоставить коммерческое предложение и расчет доставки оборудования: ${prodName} (Арт. ${prodArt}).`;
+    inputMsg.value = T.inquiryTemplate(pField(product, 'name'), pField(product, 'article'));
   }
   openModal('modal-inquiry');
 }
@@ -761,9 +854,9 @@ function initCalculator() {
     const elCost = document.getElementById('calc-res-cost');
     const elVisa = document.getElementById('calc-res-visa');
 
-    if (elDays) elDays.textContent = IS_EN ? `${days}-${days + 4} days` : `${days}-${days + 4} дней`;
-    if (elCost) elCost.textContent = IS_EN ? `from €${costEur.toLocaleString('en-US')}` : `от ${costEur.toLocaleString('ru-RU')} €`;
-    if (elVisa) elVisa.textContent = IS_EN ? `Included in contract (3-5 days)` : `Включено в договор (3-5 дней)`;
+    if (elDays) elDays.textContent = T.daysFmt(days, days + 4);
+    if (elCost) elCost.textContent = T.costFmt(costEur);
+    if (elVisa) elVisa.textContent = T.visaText;
   }
 
   weightInput.addEventListener('input', updateEstimate);
@@ -796,7 +889,7 @@ function initLeadForms() {
       const originalHtml = submitBtn ? submitBtn.innerHTML : '';
       if (submitBtn) {
         submitBtn.disabled = true;
-        submitBtn.textContent = IS_EN ? 'Sending...' : 'Отправка...';
+        submitBtn.textContent = T.sending;
       }
 
       const formData = new FormData(form);
@@ -818,7 +911,7 @@ function initLeadForms() {
       };
 
       const lines = [titleMap[formKind] || titleMap.lead, ''];
-      if (IS_EN) lines.push(`🌍 <b>Язык сайта:</b> EN`);
+      if (LANG !== 'ru') lines.push(`🌍 <b>Язык сайта:</b> ${LANG.toUpperCase()}`);
       if (dataObj.name) lines.push(`👤 <b>Имя:</b> ${escapeHtml(dataObj.name)}`);
       if (dataObj.phone) lines.push(`📱 <b>Телефон:</b> ${escapeHtml(dataObj.phone)}`);
       if (dataObj.email) lines.push(`📧 <b>E-Mail:</b> ${escapeHtml(dataObj.email)}`);
@@ -847,15 +940,11 @@ function initLeadForms() {
         }
 
         document.querySelectorAll('.modal-overlay.active').forEach(m => m.classList.remove('active'));
-        showToast(IS_EN
-          ? 'Your request has been sent! An ASUTEK & HGMA Wulf specialist will contact you within 15 minutes.'
-          : 'Ваша заявка успешно отправлена! Эксперт ASUTEK & HGMA Wulf свяжется с вами в течение 15 минут.');
+        showToast(T.toastOk);
         form.reset();
       } catch (err) {
         console.error('Telegram send error:', err);
-        showToast(IS_EN
-          ? 'Submission error. Please call us at +998 99 501 77 88.'
-          : 'Ошибка отправки заявки. Позвоните нам по номеру +998 99 501 77 88.', true);
+        showToast(T.toastErr, true);
       } finally {
         if (submitBtn) {
           submitBtn.disabled = false;
